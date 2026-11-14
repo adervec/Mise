@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-11-14",
+  "items": [
+   "Recipe cards no longer spill off the side of narrow phone screens.",
+   "Long recipe notes start folded with a Show all button, so the page stays easy to scan."
+  ]
+ },
+ {
   "date": "2026-11-13",
   "items": [
    "While Google Drive sync is on, your Google picture now sits at the top of the app on every screen, so you can always see which account is syncing. Tap it to open the sync settings.",

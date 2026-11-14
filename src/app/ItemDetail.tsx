@@ -5,6 +5,7 @@ import type { Checklist } from "@/data/types";
 import { stationLabel, ATTENTION_LABEL, ATTENTION_VAR } from "@/execute/model/stations";
 import type { RecipeDag, Step } from "@/execute/model/types";
 import { t } from "@/i18n";
+import { safeHtml } from "./safeHtml";
 
 export default function ItemDetail() {
   const { id } = useParams();
@@ -139,7 +140,7 @@ export default function ItemDetail() {
       ) : view === "grid" && hasGrid ? (
         <StepGridView dag={dag} checklist={item.checklist} />
       ) : (
-        <div className="recipe-body" dangerouslySetInnerHTML={{ __html: item.body }} />
+        <div className="recipe-body" data-clamp dangerouslySetInnerHTML={{ __html: safeHtml(item.body) }} />
       )}
 
       <footer>

@@ -108,7 +108,7 @@ h1.title em { font-style: normal; font-weight: 800; color: var(--accent-2); }
 .chip[data-cat="ingredient"] .dot { background: var(--accent); }
 
 /* ---- CARD GRID ---- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; padding: 24px 0 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 20px; padding: 24px 0 80px; }
 .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; cursor: pointer; transition: all .25s ease; position: relative; overflow: hidden; text-align: start; }
 .card::before { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 3px; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .3s ease; }
 .card:hover { background: var(--bg-card-hover); border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -230,7 +230,7 @@ footer .ornament { font-family: var(--display); font-style: italic; font-size: 2
 
 /* ---- STEP GRID (detail grid view) ---- */
 .step-grid-body { padding: 28px 0 60px; }
-.step-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; margin-top: 10px; }
 .step-card { background: var(--bg-card); border: 1px solid var(--border); border-inline-start: 4px solid var(--border-strong); border-radius: 12px; padding: 16px 18px; }
 .step-card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px; }
 .step-card h5 { font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }

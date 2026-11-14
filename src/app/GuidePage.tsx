@@ -35,6 +35,8 @@ export default function GuidePage() {
       <iframe
         title={guide.title}
         srcDoc={srcDoc}
+        // house standard 22: the guides run their own scripts, so no same-origin access to every app's storage
+        sandbox="allow-scripts"
         style={{
           width: "100%",
           height: "calc(100vh - 72px)",
