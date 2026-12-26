@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "localStorage": ["mise.*", "mise-*"],
+  "indexedDB": [],
+  "drive": ["mise-cook-log.json"],
+  "caches": [],
+  "export": "Settings > Cook log > Export"
+}

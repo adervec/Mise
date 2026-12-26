@@ -1,0 +1,45 @@
+[
+  {
+    "date": "2026-12-26",
+    "items": [
+      "More colour themes in Settings: 15 to choose from, plus System, which follows your device's light or dark setting.",
+      "Cook log sync is safer: Mise always reads your cloud copy and merges it before saving, so an older phone can't overwrite newer cooks.",
+      "The screen stays on while a cook is running."
+    ]
+  },
+ {
+  "date": "2026-12-25",
+  "items": [
+   "Learn to cook: a new course of 26 short lessons on heat, flavour, core skills and baking, each with something to try and recipes to practise on.",
+   "A glossary of cooking words, with search. Listen to unread reads out the words or lessons you have not read yet, and marks each one read once you have heard it to the end.",
+   "Fixed: opening a recipe could show a blank page in the newest version of Chrome."
+  ]
+ },
+ {
+  "date": "2026-11-14",
+  "items": [
+   "Recipe cards no longer spill off the side of narrow phone screens.",
+   "Long recipe notes start folded with a Show all button, so the page stays easy to scan."
+  ]
+ },
+ {
+  "date": "2026-11-13",
+  "items": [
+   "While Google Drive sync is on, your Google picture now sits at the top of the app on every screen, so you can always see which account is syncing. Tap it to open the sync settings.",
+   "Mise now speaks 16 more languages: French, Spanish, Portuguese, Italian, Croatian, German, Chinese, Ukrainian, Esperanto, Swahili, Hindi, Bengali, Indonesian, Urdu, Persian and Arabic. Pick one under the font picker in Settings. The translations are machine-made and unchecked; recipes themselves are still in English."
+  ]
+ },
+ {
+  "date": "2026-11-10",
+  "items": [
+   "A new default font, Atkinson Hyperlegible, chosen for easy reading. Change it in Settings; the choice applies to every app by this maker on this device.",
+   "About this app (under the font choice) shows the version, where your data lives, how much storage it uses, and a Copy diagnostics button for reporting a problem.",
+   "You are told when a new version is ready, and if something goes wrong you see a message with a Reload button instead of a frozen screen.",
+   "Mise now starts in the light Paper theme or the dark Ember theme to match your device, until you pick one yourself.",
+   "When Drive sync is on, your Google profile picture shows beside the sync status.",
+   "Settings has an Erase everything button for the cook log and settings on this device, after asking. Your Drive copy is not touched.",
+   "Fonts now load from the maker's own site, so the app makes no requests to Google Fonts.",
+   "AI cowork sync now shows the agent's advice for review before it replaces yours, can run on a schedule from one computer, keeps a history, and can undo."
+  ]
+ }
+]

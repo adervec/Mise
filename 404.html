@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- house standard 22: scripts only from here, the maker's site and Google sign-in. 'unsafe-inline' scripts are for the field guides' own scripts (srcdoc frames inherit this policy). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://adervec.github.io https://accounts.google.com; style-src 'self' 'unsafe-inline' https://adervec.github.io https://accounts.google.com; font-src https://adervec.github.io; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://adervec.github.io https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com ws://localhost:*; frame-src https://accounts.google.com; manifest-src 'self'; worker-src 'self'; media-src 'self' blob: data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a09" />
+    <link rel="icon" href="/Mise/icon.svg" type="image/svg+xml" />
+    <title>Mise — Interactive Cookbook</title>
+    <!-- house font: Atkinson Hyperlegible by default, reader-changeable under Settings -->
+    <meta name="app-locales" content="/Mise/locales/">
+    <meta name="app-whatsnew" content="/Mise/whatsnew.json">
+    <script src="https://adervec.github.io/font.js"></script>
+    <!-- Display and mono type, served from the maker's own site (SIL OFL) — no third-party font CDN. -->
+    <link rel="stylesheet" href="https://adervec.github.io/fonts/fraunces.css" />
+    <link rel="stylesheet" href="https://adervec.github.io/fonts/jetbrains-mono.css" />
+    <script type="module" crossorigin src="/Mise/assets/index-CXp-9tph.js"></script>
+    <link rel="stylesheet" crossorigin href="/Mise/assets/index-DrH2V0Zb.css">
+  <link rel="manifest" href="/Mise/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/Mise/registerSW.js"></script></head>
+  <body>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--t-bg,#0c0a09);color:var(--t-warn,#d4a857);font-family:Georgia,serif;font-style:italic;font-size:28px;letter-spacing:.02em">
+        Mise<span style="opacity:.5;font-size:14px;margin-left:10px;font-style:normal;font-family:monospace">loading the kitchen…</span>
+      </div>
+    </div>
+  </body>
+</html>
