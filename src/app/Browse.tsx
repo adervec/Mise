@@ -106,6 +106,16 @@ export default function Browse() {
 
       {showGuides && (
         <>
+          <div className="grid" style={{ paddingBottom: 0 }}>
+            <Link className="card" to="/learn" data-cat="technique">
+              <h3>{t("Learn to cook")}</h3>
+              <p className="card-summary">{t("Kitchen basics in short lessons you can read or listen to.")}</p>
+            </Link>
+            <Link className="card" to="/learn/glossary" data-cat="technique">
+              <h3>{t("Glossary")}</h3>
+              <p className="card-summary">{t("Look up a cooking word, or listen to the ones you have not read.")}</p>
+            </Link>
+          </div>
           <div className="filters" style={{ paddingBottom: 0 }}>
             <span
               className="card-cat"

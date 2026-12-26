@@ -26,3 +26,7 @@ test("the default theme follows the device, and a saved choice wins", () => {
   expect(src).toMatch(/prefers-color-scheme: light\)"\)\.matches \? "paper" : "ember"/);
   expect(src.indexOf("return saved")).toBeLessThan(src.indexOf("prefers-color-scheme"));
 });
+
+test("scrolling to the top never hands React a promise as an effect cleanup (blank page in Chrome 159)", () => {
+  expect(readFileSync("src/app/App.tsx", "utf8")).not.toMatch(/=>\s*window\.scrollTo/);
+});

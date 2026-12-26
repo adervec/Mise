@@ -48,6 +48,12 @@ Then: `npm run extract && node scripts/mergeDags.mjs && npm test && npm run buil
 Invalid DAGs fail validation in mergeDags and fall back to linear — fix them
 rather than shipping a fallback.
 
+## The course and glossary
+
+`src/learn/course.ts` (lessons) and `src/learn/glossary.ts` (terms) are edited by hand: no extract step.
+Lessons link to catalogue ids and glossary terms, and `learn.test.ts` fails on a link that does not exist.
+Read marks are keyed by lesson `id` and by the term itself, so renaming either makes it unread again.
+
 ## Constraints
 
 - Keep the execute engine a lazy chunk — nothing in `src/app/` may import from
