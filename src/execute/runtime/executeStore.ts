@@ -5,7 +5,7 @@ import { getDag, type DagSource } from "../model/dag";
 import * as E from "./engine";
 import { clearCook, loadCook, saveCook } from "./persistence";
 import { appendCookLog } from "./cookLog";
-import { autoSyncCookLog } from "./driveSync";
+import { autoSyncCookLog, holdWhileCooking } from "./driveSync";
 import {
   beepDone,
   beepStep,
@@ -46,7 +46,10 @@ export const useExecute = create<ExecuteStore>((set, get) => {
     );
   }
 
+  let release: (() => void) | undefined;
   function stopClock() {
+    release?.();
+    release = undefined;
     const t = get().timer;
     if (t != null) {
       clearInterval(t);
@@ -81,6 +84,7 @@ export const useExecute = create<ExecuteStore>((set, get) => {
 
   function startClock() {
     if (get().timer != null) return;
+    release = holdWhileCooking();
     const id = window.setInterval(() => {
       const eng = get().engine;
       if (!eng || eng.status !== "running") return;

@@ -61,7 +61,7 @@ export function mergeCookLog(a: CookLogEntry[], b: CookLogEntry[]): CookLogEntry
     }
   }
   return [...byKey.values()]
-    .sort((x, y) => Date.parse(x.finishedAt) - Date.parse(y.finishedAt))
+    .sort((x, y) => Date.parse(x.finishedAt) - Date.parse(y.finishedAt) || (entryKey(x) < entryKey(y) ? -1 : 1)) // same order on every device
     .slice(-MAX);
 }
 

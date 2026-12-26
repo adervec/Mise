@@ -21,9 +21,11 @@ or `~/Downloads`). Entry fields: `recipeId`, `title`, `finishedAt`,
 `elapsedMin`, `steps {total, completed, skipped}`, `simulate`, `speed`.
 
 The log can also sync through **Settings → Google Drive sync** (private Drive
-appDataFolder, merged by union so two devices converge). It reuses Tachyread's
-OAuth client id, so both apps share one Drive app folder and one grant —
-revoking access in the Google account page cuts off both.
+appDataFolder, merged by union so two devices converge). It goes through font.js
+(`appFont.cloud.syncDoc`), whose one sign-in and Drive folder every app shares, so
+revoking access in the Google account page cuts off all of them. After changing
+sync, run `node ../CoworkSyncHub/sync-check.mjs Mise --dir dist` on a build made
+with `GHPAGES_BASE=/Mise/`; `sync-recipe.mjs` drives the app for it.
 
 When asked to report on progress:
 - **Exclude** entries with `simulate: true` or `speed > 1` — those are previews.

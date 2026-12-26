@@ -1,5 +1,5 @@
 import { createElement, useEffect, useRef, useState } from "react";
-import { useTheme, THEMES } from "./theme";
+import { useTheme, setTheme, themes } from "./theme";
 import { useOrientation, ORIENTATIONS } from "./orientation";
 import { useFilters } from "./filters";
 import { useUi } from "./ui";
@@ -106,7 +106,7 @@ export default function Settings() {
     });
     return () => { host.replaceChildren(); };
   }, [open]);  // the panel host only exists while the drawer is open
-  const { theme, setTheme } = useTheme();
+  const theme = useTheme();
   const { orientation, lockFailed, setOrientation } = useOrientation();
   const diet = useFilters((s) => s.diet);
   const toggleDiet = useFilters((s) => s.toggleDiet);
@@ -154,18 +154,18 @@ export default function Settings() {
             <h3>{t("Theme")}</h3>
             <p className="hint">{t("Pick the look that suits your kitchen light.")}</p>
             <div className="theme-grid">
-              {THEMES.map((th) => (
+              {[{ id: "system", label: "System", colors: null }, ...themes].map((th) => (
                 <button
                   key={th.id}
                   className={"theme-opt" + (theme === th.id ? " active" : "")}
                   onClick={() => setTheme(th.id)}
                 >
                   <div className="swatch">
-                    {th.swatch.map((c, i) => (
+                    {(th.colors ? [th.colors.bg, th.colors.accent, th.colors.warn] : ["#f7f8fa", "#121418"]).map((c, i) => (
                       <span key={i} style={{ background: c }} />
                     ))}
                   </div>
-                  <div className="tname">{t(th.name)}</div>
+                  <div className="tname">{t(th.label)}</div>
                 </button>
               ))}
             </div>
@@ -253,6 +253,7 @@ export default function Settings() {
                 onClick={() => {
                   if (!confirm(t("Erase the cook log and every setting stored on this device?") + "\n\n" + t("A copy in Google Drive is not touched. Export the cook log first if you are not sure."))) return;
                   Object.keys(localStorage).filter((k) => k.startsWith("mise.") || k.startsWith("mise-")).forEach((k) => localStorage.removeItem(k));
+                  setTheme("system");
                   location.reload();
                 }}
               >

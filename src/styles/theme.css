@@ -1,54 +1,23 @@
 /* ============================================================
    Mise — design system (ported from kitchen_masterclass.html)
-   CSS variables + 5 themes + reusable component styles.
+   CSS variables + reusable component styles.
    ============================================================ */
 :root {
-  --bg: #0c0a09; --bg-elev: #16110f; --bg-card: #1c1714; --bg-card-hover: #221c18;
-  --border: #2a221d; --border-strong: #3a2e26;
-  --ink: #f4ede4; --ink-muted: #a39684; --ink-dim: #6b6155;
-  --accent: #e5723f; --accent-2: #d4a857; --accent-3: #7da76a; --accent-4: #c4543b; --accent-5: #8b6dab; --accent-6: #5a9fb5;
-  --accent-ink: #1a0e07;
+  /* colours come from the shared theme list (font.js sets --t-*); the fallbacks are Ember, for when it did not load */
+  color-scheme: var(--t-scheme, dark);
+  --bg: var(--t-bg, #1a0f0b); --bg-card: var(--t-surface, #24150f); --bg-card-hover: var(--t-surface2, #301c14);
+  --bg-elev: color-mix(in srgb, var(--bg), var(--bg-card));
+  --ink: var(--t-text, #f6e7dc); --ink-dim: var(--t-dim, #c09a86); --ink-muted: color-mix(in srgb, var(--ink) 40%, var(--ink-dim));
+  --border: var(--t-line, #4a2c1f); --border-strong: color-mix(in srgb, var(--border) 75%, var(--ink));
+  --accent: var(--t-accent, #ff7a3d); --accent-ink: var(--t-on-accent, #1a0f0b);
+  --accent-2: var(--t-warn, #ffc857); --accent-3: var(--t-good, #86d992); --accent-4: var(--t-bad, #ff8a80);
+  --accent-5: color-mix(in srgb, #9b5de5 60%, var(--ink)); --accent-6: color-mix(in srgb, #1c9cc4 60%, var(--ink));
   --noise-opacity: .4; --noise-blend: overlay;
   --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
   --display: 'Fraunces', Georgia, serif; --body: var(--app-font, 'Inter Tight', -apple-system, sans-serif); --mono: 'JetBrains Mono', 'SF Mono', monospace;
-  --glow-1: rgba(229,114,63,.07); --glow-2: rgba(125,167,106,.04);
+  --glow-1: color-mix(in srgb, var(--accent) 7%, transparent); --glow-2: color-mix(in srgb, var(--accent-3) 4%, transparent);
 }
-/* ---- THEMES (override CSS vars on [data-theme]) ---- */
-[data-theme="ember"] { /* default dark warm — same as :root */ }
-[data-theme="midnight"] {
-  --bg: #0a0c12; --bg-elev: #10141f; --bg-card: #151a28; --bg-card-hover: #1c2334;
-  --border: #222a3d; --border-strong: #33405c;
-  --ink: #e8edf7; --ink-muted: #94a3c0; --ink-dim: #5d6b88;
-  --accent: #5b8cff; --accent-2: #52d1c8; --accent-3: #9d7bff; --accent-4: #ff6b8a; --accent-5: #c084fc; --accent-6: #38bdf8;
-  --accent-ink: #06080f;
-  --glow-1: rgba(91,140,255,.08); --glow-2: rgba(82,209,200,.05);
-}
-[data-theme="forest"] {
-  --bg: #0a0f0c; --bg-elev: #101612; --bg-card: #141d17; --bg-card-hover: #1a261e;
-  --border: #22301f; --border-strong: #33442e;
-  --ink: #edf4e8; --ink-muted: #9db391; --ink-dim: #5f7257;
-  --accent: #6fae5a; --accent-2: #d9b44a; --accent-3: #4db38a; --accent-4: #e07b4f; --accent-5: #a3884f; --accent-6: #5aa0a0;
-  --accent-ink: #08110a;
-  --glow-1: rgba(111,174,90,.08); --glow-2: rgba(217,180,74,.04);
-}
-[data-theme="paper"] { /* light theme */
-  --bg: #f5f1ea; --bg-elev: #efe9df; --bg-card: #fffdf9; --bg-card-hover: #fbf6ee;
-  --border: #e0d7c8; --border-strong: #cfc2ad;
-  --ink: #2a2018; --ink-muted: #6b5f4f; --ink-dim: #9a8d79;
-  --accent: #c25a2a; --accent-2: #b08423; --accent-3: #5a8a48; --accent-4: #b8442e; --accent-5: #7a5a9c; --accent-6: #3a8296;
-  --accent-ink: #fffdf9;
-  --noise-opacity: .18; --noise-blend: multiply;
-  --shadow: 0 1px 3px rgba(120,100,70,.12), 0 8px 24px rgba(120,100,70,.1);
-  --glow-1: rgba(194,90,42,.05); --glow-2: rgba(90,138,72,.04);
-}
-[data-theme="mono"] { /* high-contrast neutral */
-  --bg: #0d0d0d; --bg-elev: #161616; --bg-card: #1b1b1b; --bg-card-hover: #242424;
-  --border: #2c2c2c; --border-strong: #404040;
-  --ink: #f2f2f2; --ink-muted: #a0a0a0; --ink-dim: #6a6a6a;
-  --accent: #e8e8e8; --accent-2: #c9a227; --accent-3: #8a8a8a; --accent-4: #bdbdbd; --accent-5: #9a9a9a; --accent-6: #b5b5b5;
-  --accent-ink: #0d0d0d;
-  --glow-1: rgba(255,255,255,.04); --glow-2: rgba(255,255,255,.02);
-}
+[data-house-dark="0"] { --noise-opacity: .18; --noise-blend: multiply; --shadow: 0 1px 3px rgba(0,0,0,.1), 0 8px 24px rgba(0,0,0,.08); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; }

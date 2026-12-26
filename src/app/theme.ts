@@ -1,43 +1,32 @@
-import { create } from "zustand";
+// The colour themes are font.js's shared list (house standard 24): it keeps the choice for this app, starts
+// from the device's light/dark setting, and sets --t-* on <html>; theme.css maps those onto Mise's variables.
+import { useSyncExternalStore } from "react";
 
-export const THEMES = [
-  // i18n-keys: Ember | Midnight | Forest | Paper | Mono
-  { id: "ember", name: "Ember", swatch: ["#0c0a09", "#e5723f", "#d4a857"] },
-  { id: "midnight", name: "Midnight", swatch: ["#0a0c12", "#5b8cff", "#52d1c8"] },
-  { id: "forest", name: "Forest", swatch: ["#0a0f0c", "#6fae5a", "#d9b44a"] },
-  { id: "paper", name: "Paper", swatch: ["#f5f1ea", "#c25a2a", "#b08423"] },
-  { id: "mono", name: "Mono", swatch: ["#0d0d0d", "#e8e8e8", "#c9a227"] },
-] as const;
+// i18n-keys: System | Light | Dark | Midnight | Slate | Ocean | Forest | Ember | Gold | Synthwave | Terminal | Paper | Pastel | Mono | High contrast | Mono dark
+interface Theme { id: string; label: string; dark: boolean; colors: Record<string, string> }
+interface House { themes: Theme[]; theme(): string; setTheme(id: string): void; addThemes(list: Theme[]): number }
+const { appFont } = globalThis as unknown as { appFont?: House };
 
-export type ThemeId = (typeof THEMES)[number]["id"];
+// Mise's old Mono was dark; the shared Mono is light, so the dark one stays as an extra.
+appFont?.addThemes([{ id: "mono-dark", label: "Mono dark", dark: true, colors: {
+  bg: "#0d0d0d", surface: "#1b1b1b", surface2: "#242424", line: "#404040", text: "#f2f2f2", dim: "#a0a0a0",
+  accent: "#e8e8e8", "on-accent": "#0d0d0d", good: "#8fcf9f", warn: "#e0b93a", bad: "#ff8a80",
+} }]);
 
-const STORAGE_KEY = "mise.theme";
+// A theme saved before Mise used the shared list moves over once.
+try {
+  const old = localStorage.getItem("mise.theme");
+  if (old && appFont) {
+    if (appFont.theme() === "system") appFont.setTheme(old === "mono" ? "mono-dark" : old);
+    localStorage.removeItem("mise.theme");
+  }
+} catch { /* private mode */ }
 
-function readInitial(): ThemeId {
-  const saved = localStorage.getItem(STORAGE_KEY) as ThemeId | null;
-  if (saved && THEMES.some((t) => t.id === saved)) return saved;
-  // House standard: with no saved choice, start from the device's light/dark setting.
-  return typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: light)").matches ? "paper" : "ember";
-}
-
-function apply(id: ThemeId) {
-  document.documentElement.setAttribute("data-theme", id);
-}
-
-interface ThemeState {
-  theme: ThemeId;
-  setTheme: (id: ThemeId) => void;
-}
-
-export const useTheme = create<ThemeState>((set) => {
-  const initial = readInitial();
-  apply(initial);
-  return {
-    theme: initial,
-    setTheme: (id) => {
-      apply(id);
-      localStorage.setItem(STORAGE_KEY, id);
-      set({ theme: id });
-    },
-  };
-});
+export const themes: Theme[] = appFont ? appFont.themes : [];
+export const setTheme = (id: string) => appFont?.setTheme(id);
+const subscribe = (f: () => void) => {
+  document.addEventListener("app-theme-change", f);
+  return () => document.removeEventListener("app-theme-change", f);
+};
+/** the reader's choice: a theme id, or "system" */
+export const useTheme = () => useSyncExternalStore(subscribe, () => appFont?.theme() ?? "system");

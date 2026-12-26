@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./app/App";
 import { loadCatalog } from "./data/catalog";
 import { i18nReady } from "./i18n";
-import { autoSyncCookLog } from "./execute/runtime/driveSync";
+import { startAutoSync } from "./execute/runtime/driveSync";
 import "./styles/theme.css";
 import "./styles/execute.css";
 
@@ -31,5 +31,5 @@ Promise.all([loadCatalog(), i18nReady()]).then(() => {
       </BrowserRouter>
     </React.StrictMode>
   );
-  autoSyncCookLog(); // pulls cooks logged on another device; no-op until connected
+  startAutoSync(); // pulls cooks logged on another device; no-op until connected
 });
